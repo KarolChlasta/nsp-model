@@ -3,8 +3,8 @@
 // Parameters:
 // - Required
 // $modelName$ default RetNet40
-// $simulationTime$ default 1
-// $simulationTimeStepInSec$ default 0.00005
+// $simTime$ default 1
+// $simTimeStepInSec$ default 0.00005
 // $columnDepth$ default 25 (1000 neurons)
 // $synapticProbability$ default 0.01
 // $modelName$ default RetNet40
@@ -15,7 +15,7 @@
 // $numNodes
 // $modelInput
 
-float dt = $simulationTimeStepInSec$ // simulation time step in sec
+float dt = $simTimeStepInSec$ // simulation time step in sec
 setclock  0  {dt}  // set the simulation clock
 
 int array_minx =  1     // the smallest index x
@@ -267,7 +267,7 @@ elif ( $modelInput$ == 9 )
   make_synapse /input /retina_net_3_8/dend/Ex_channel 2 0
   make_synapse /input /retina_net_4_8/dend/Ex_channel 2 0
   echo Pattern 9
-elif ( $modelInput$ == P )
+elif ( $modelInput$ == 10 ) //P
   make_synapse /input /retina_net_1_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_2_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_3_1/dend/Ex_channel 2 0
@@ -286,7 +286,7 @@ elif ( $modelInput$ == P )
   make_synapse /input /retina_net_1_7/dend/Ex_channel 2 0
   make_synapse /input /retina_net_1_8/dend/Ex_channel 2 0
   echo Pattern P
-elif ( $modelInput$ == J )
+elif ( $modelInput$ == 11 ) //J
   make_synapse /input /retina_net_1_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_2_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_3_1/dend/Ex_channel 2 0
@@ -301,7 +301,7 @@ elif ( $modelInput$ == J )
   make_synapse /input /retina_net_2_8/dend/Ex_channel 2 0
   make_synapse /input /retina_net_1_7/dend/Ex_channel 2 0
   echo Pattern J
-elif ( $modelInput$ == A )
+elif ( $modelInput$ == 12 ) //A
   make_synapse /input /retina_net_2_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_3_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_4_1/dend/Ex_channel 2 0
@@ -323,7 +323,7 @@ elif ( $modelInput$ == A )
   make_synapse /input /retina_net_5_8/dend/Ex_channel 2 0
   make_synapse /input /retina_net_1_8/dend/Ex_channel 2 0
   echo Pattern A
-elif ( $modelInput$ == T )
+elif ( $modelInput$ == 13 ) //T
   make_synapse /input /retina_net_1_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_2_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_3_1/dend/Ex_channel 2 0
@@ -337,7 +337,7 @@ elif ( $modelInput$ == T )
   make_synapse /input /retina_net_3_7/dend/Ex_channel 2 0
   make_synapse /input /retina_net_3_8/dend/Ex_channel 2 0
   echo Pattern T
-elif ( $modelInput$ == K )
+elif ( $modelInput$ == 14 ) //K
   make_synapse /input /retina_net_1_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_5_1/dend/Ex_channel 2 0
   make_synapse /input /retina_net_1_2/dend/Ex_channel 2 0
@@ -360,7 +360,7 @@ else
 end
 
 // start simulation
-step $simulationTime$ -time
+step $simTime$ -time
 
 echo "statistics"
 getstat -time -step -memory

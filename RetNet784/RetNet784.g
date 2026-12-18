@@ -1,4 +1,4 @@
-float dt = $simulationTimeStepInSec$ // simulation time step in sec i.e 0.00005
+float dt = $simTimeStepInSec$ // simulation time step in sec i.e 0.00005
 setclock  0  {dt}  // set the simulation clock
 
 int array_minx =  1     // najmniejszy indeks x
@@ -208,7 +208,7 @@ make_synapse /input /retina_net_26_14/dend/Ex_channel 2 0
 make_synapse /input /retina_net_26_15/dend/Ex_channel 2 0
 make_synapse /input /retina_net_26_16/dend/Ex_channel 2 0
 make_synapse /input /retina_net_26_17/dend/Ex_channel 2 0
-step $simulationTime$ -time
+step $simTime$ -time
 echo "statistics" > RetNet784.sts
 getstat -time -step -memory >> RetNet784.sts
 showstat >> RetNet784.sts
